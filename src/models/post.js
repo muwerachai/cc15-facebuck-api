@@ -18,5 +18,30 @@ module.exports = (sequelize, DataTypes) => {
     { underscored: true }
   );
 
+  Post.associate = (db) => {
+    Post.belongsTo(db.User, {
+      foreignkey: {
+        name: "userId",
+        allowNull: false
+      },
+      onDelete: "RESTRICT"
+    });
+
+    Post.hasMany(db.Comment, {
+      foreignkey: {
+        name: "postId",
+        allowNull: false
+      },
+      onDelete: "RESTRICT"
+    });
+
+    Post.hasMany(db.Like, {
+      foreignkey: {
+        name: "postId",
+        allowNull: false
+      },
+      onDelete: "RESTRICT"
+    });
+  };
   return Post;
 };

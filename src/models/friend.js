@@ -11,6 +11,24 @@ module.exports = (sequelize, DataTypes) => {
     },
     { underscored: true }
   );
+  Friend.associate = (db) => {
+    Friend.belongsTo(db.User, {
+      as: "Requester",
+      foreignkey: {
+        name: "requesterId",
+        allowNull: false
+      },
+      onDelete: "RESTRICT"
+    });
 
+    Friend.belongsTo(db.User, {
+      as: "Accepter",
+      foreignkey: {
+        name: "accepterId",
+        allowNull: false
+      },
+      onDelete: "RESTRICT"
+    });
+  };
   return Friend;
 };
